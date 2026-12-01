@@ -61,6 +61,76 @@ button:hover{opacity:.9}
   margin-bottom:22px;
  }
 }
+/* PAQUETES PREMIUM */
+.packages-section{
+ margin:35px 0;
+ text-align:center;
+}
+
+.packages-section h2{
+ color:#e8c27a;
+ font-size:27px;
+ margin-bottom:10px;
+}
+
+.packages-intro{
+ color:#c6bdd5;
+ margin-bottom:25px;
+}
+
+.packages-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.package-card{
+ background:linear-gradient(160deg,#241b38,#171222);
+ border:1px solid #59466f;
+ border-radius:17px;
+ padding:22px 15px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.package-card:hover{
+ border-color:#d5ad65;
+ transform:translateY(-5px);
+}
+
+.package-card.selected{
+ border:2px solid #d5ad65;
+ box-shadow:0 0 20px rgba(213,173,101,.2);
+}
+
+.package-card h3{
+ color:#e8c27a;
+ font-size:20px;
+}
+
+.package-price{
+ font-size:30px;
+ font-weight:bold;
+ margin:15px 0;
+}
+
+.package-card p{
+ color:#c6bdd5;
+ font-size:14px;
+ line-height:1.7;
+}
+
+.package-card button{
+ background:linear-gradient(90deg,#8d43e8,#c05bff);
+ font-size:14px;
+}
+
+@media(max-width:650px){
+ .packages-grid{
+  grid-template-columns:1fr;
+ }
+}
+ 
 </style>
 </head>
 
@@ -78,7 +148,68 @@ button:hover{opacity:.9}
 <p class="sub">Cuéntanos tu historia y nosotros la convertiremos en una letra musical única.</p>
 </header>
 
-<div class="card">
+<!-- SELECCION DE PAQUETES -->
+<section class="packages-section">
+
+<h2>✨ Elige tu experiencia musical</h2>
+
+<p class="packages-intro">
+Cada historia merece una experiencia especial.
+</p>
+
+<div class="packages-grid">
+
+<!-- ESENCIAL -->
+<div class="package-card" id="pack-esencial">
+<h3>🎵 ESENCIAL</h3>
+<div class="package-price">Bs 49</div>
+<p>
+✔ Canción personalizada<br>
+✔ Calidad Turbo<br>
+✔ Enlace privado<br>
+✔ Descarga de tu canción
+</p>
+<button onclick="seleccionarPaquete('esencial')">
+ELEGIR ESENCIAL
+</button>
+</div>
+
+<!-- PREMIUM -->
+<div class="package-card" id="pack-premium">
+<h3>💜 PREMIUM</h3>
+<div class="package-price">Bs 89</div>
+<p>
+✔ Canción personalizada<br>
+✔ Calidad HiFi<br>
+✔ Portada personalizada<br>
+✔ Letra completa<br>
+✔ Enlace privado
+</p>
+<button onclick="seleccionarPaquete('premium')">
+ELEGIR PREMIUM
+</button>
+</div>
+
+<!-- EXPERIENCIA EXCLUSIVA -->
+<div class="package-card" id="pack-exclusivo">
+<h3>👑 EXPERIENCIA EXCLUSIVA</h3>
+<div class="package-price">Bs 149</div>
+<p>
+✔ Canción personalizada HiFi<br>
+✔ Dos versiones en idiomas diferentes<br>
+✔ Portada personalizada<br>
+✔ Letra completa<br>
+✔ Video personalizado<br>
+✔ Enlace privado
+</p>
+<button onclick="seleccionarPaquete('exclusivo')">
+ELEGIR EXCLUSIVA
+</button>
+</div>
+
+</div>
+</section>
+ <div class="card">
 <h2>❤️ ¿Para quién es tu canción?</h2>
  <label>Tu correo electrónico (obligatorio)</label>
 <input type="email" id="email" placeholder="tucorreo@gmail.com" required>
@@ -183,9 +314,62 @@ button:hover{opacity:.9}
 </div>
 
 <script>
+
+let paqueteSeleccionado = "";
+
+function seleccionarPaquete(paquete){
+
+ paqueteSeleccionado = paquete;
+
+ document.querySelectorAll(".package-card").forEach(tarjeta=>{
+  tarjeta.classList.remove("selected");
+ });
+
+ const tarjeta = document.getElementById("pack-" + paquete);
+
+ if(tarjeta){
+  tarjeta.classList.add("selected");
+ }
+
+ const nombres = {
+  esencial: "Esencial - Bs 49",
+  premium: "Premium - Bs 89",
+  exclusivo: "Experiencia Exclusiva - Bs 149"
+ };
+
+ alert("Has seleccionado: " + nombres[paquete]);
+}
+
 async function crearCancion(){
 
- const email=document.getElementById("email").value.trim();
+ const email=document.getElementById("<script>
+
+let paqueteSeleccionado = "";
+
+function seleccionarPaquete(paquete){
+
+ paqueteSeleccionado = paquete;
+
+ document.querySelectorAll(".package-card").forEach(tarjeta=>{
+  tarjeta.classList.remove("selected");
+ });
+
+ const tarjeta = document.getElementById("pack-" + paquete);
+
+ if(tarjeta){
+  tarjeta.classList.add("selected");
+ }
+
+ const nombres = {
+  esencial: "Esencial - Bs 49",
+  premium: "Premium - Bs 89",
+  exclusivo: "Experiencia Exclusiva - Bs 149"
+ };
+
+ alert("Has seleccionado: " + nombres[paquete]);
+}
+
+async function crearCancion(){email").value.trim();
  const persona=document.getElementById("persona").value;
  const nombre=document.getElementById("nombre").value.trim() || persona;
  const ocasion=document.getElementById("ocasion").value;
