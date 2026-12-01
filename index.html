@@ -39,12 +39,39 @@ button:hover{opacity:.9}
 #resultado{display:none;white-space:pre-wrap;line-height:1.8}
 #resultado h2{color:#ce9aff}
 .nota{color:#a99dbb;font-size:13px;text-align:center}
+.hero-image{
+ width:100%;
+ margin:0 auto 30px;
+ overflow:hidden;
+ border-radius:20px;
+ border:1px solid #a77b43;
+ box-shadow:0 8px 35px rgba(160,110,220,.18);
+}
+
+.hero-image img{
+ width:100%;
+ height:auto;
+ display:block;
+ object-fit:cover;
+}
+
+@media(max-width:600px){
+ .hero-image{
+  border-radius:12px;
+  margin-bottom:22px;
+ }
+}
 </style>
 </head>
 
 <body>
 <div class="container">
 
+ <div class="hero-image">
+ <img src="portada-fork-musica.png"
+      alt="FORK-MUSICA - Tu vida tiene una canción">
+</div>
+ 
 <header>
 <div class="logo">🎵 FORK-MUSICA</div>
 <h1>Tu vida tiene una canción</h1>
