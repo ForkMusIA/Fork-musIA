@@ -342,34 +342,7 @@ function seleccionarPaquete(paquete){
 
 async function crearCancion(){
 
- const email=document.getElementById("<script>
-
-let paqueteSeleccionado = "";
-
-function seleccionarPaquete(paquete){
-
- paqueteSeleccionado = paquete;
-
- document.querySelectorAll(".package-card").forEach(tarjeta=>{
-  tarjeta.classList.remove("selected");
- });
-
- const tarjeta = document.getElementById("pack-" + paquete);
-
- if(tarjeta){
-  tarjeta.classList.add("selected");
- }
-
- const nombres = {
-  esencial: "Esencial - Bs 49",
-  premium: "Premium - Bs 89",
-  exclusivo: "Experiencia Exclusiva - Bs 149"
- };
-
- alert("Has seleccionado: " + nombres[paquete]);
-}
-
-async function crearCancion(){email").value.trim();
+ const email=document.getElementById("email").value.trim();
  const persona=document.getElementById("persona").value;
  const nombre=document.getElementById("nombre").value.trim() || persona;
  const ocasion=document.getElementById("ocasion").value;
