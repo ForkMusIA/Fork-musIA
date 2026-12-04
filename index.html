@@ -433,6 +433,17 @@ async function crearCancion(){
    "🎶 Género: "+datos.genero+"\n\n"+
    datos.letra;
 
+  // CARGAR DEMO DIRECTAMENTE EN LA PAGINA
+if (datos.audio_url) {
+
+  const reproductor = document.getElementById("reproductor");
+  const zonaAudio = document.getElementById("zonaAudio");
+
+  reproductor.src = datos.audio_url;
+  zonaAudio.style.display = "block";
+  reproductor.load();
+}
+
  }catch(error){
 
   document.getElementById("letra").textContent=
