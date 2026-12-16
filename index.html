@@ -148,67 +148,6 @@ button:hover{opacity:.9}
 <p class="sub">Cuéntanos tu historia y nosotros la convertiremos en una letra musical única.</p>
 </header>
 
-<!-- SELECCION DE PAQUETES -->
-<section class="packages-section">
-
-<h2>✨ Elige tu experiencia musical</h2>
-
-<p class="packages-intro">
-Cada historia merece una experiencia especial.
-</p>
-
-<div class="packages-grid">
-
-<!-- ESENCIAL -->
-<div class="package-card" id="pack-esencial">
-<h3>🎵 ESENCIAL</h3>
-<div class="package-price">Bs 49</div>
-<p>
-✔ Canción personalizada<br>
-✔ Calidad Turbo<br>
-✔ Enlace privado<br>
-✔ Descarga de tu canción
-</p>
-<button onclick="seleccionarPaquete('esencial')">
-ELEGIR ESENCIAL
-</button>
-</div>
-
-<!-- PREMIUM -->
-<div class="package-card" id="pack-premium">
-<h3>💜 PREMIUM</h3>
-<div class="package-price">Bs 89</div>
-<p>
-✔ Canción personalizada<br>
-✔ Calidad HiFi<br>
-✔ Portada personalizada<br>
-✔ Letra completa<br>
-✔ Enlace privado
-</p>
-<button onclick="seleccionarPaquete('premium')">
-ELEGIR PREMIUM
-</button>
-</div>
-
-<!-- EXPERIENCIA EXCLUSIVA -->
-<div class="package-card" id="pack-exclusivo">
-<h3>👑 EXPERIENCIA EXCLUSIVA</h3>
-<div class="package-price">Bs 149</div>
-<p>
-✔ Canción personalizada HiFi<br>
-✔ Dos versiones en idiomas diferentes<br>
-✔ Portada personalizada<br>
-✔ Letra completa<br>
-✔ Video personalizado<br>
-✔ Enlace privado
-</p>
-<button onclick="seleccionarPaquete('exclusivo')">
-ELEGIR EXCLUSIVA
-</button>
-</div>
-
-</div>
-</section>
  <div class="card">
 <h2>❤️ ¿Para quién es tu canción?</h2>
  <label>Tu correo electrónico (obligatorio)</label>
@@ -313,7 +252,94 @@ ELEGIR EXCLUSIVA
     Tu navegador no admite la reproducción de audio.
   </audio>
 </div>
-<div id="letra"></div>
+
+ <div id="letra"></div>
+
+ <!-- SELECCION DE PAQUETES -->
+<section class="packages-section">
+
+<h2>✨ Elige tu experiencia musical</h2>
+
+<p class="packages-intro">
+Cada historia merece una experiencia especial.
+</p>
+
+<div class="packages-grid">
+
+<!-- ESENCIAL -->
+<div class="package-card" id="pack-esencial">
+<h3>🎵 ESENCIAL</h3>
+<div class="package-price">Bs 49</div>
+<p>
+✔ Canción personalizada<br>
+✔ Calidad Turbo<br>
+✔ Enlace privado<br>
+✔ Descarga de tu canción
+</p>
+<button onclick="seleccionarPaquete('esencial')">
+ELEGIR ESENCIAL
+</button>
+</div>
+
+<!-- PREMIUM -->
+<div class="package-card" id="pack-premium">
+<h3>💜 PREMIUM</h3>
+<div class="package-price">Bs 89</div>
+<p>
+✔ Canción personalizada<br>
+✔ Calidad HiFi<br>
+✔ Portada personalizada<br>
+✔ Letra completa<br>
+✔ Enlace privado
+</p>
+<button onclick="seleccionarPaquete('premium')">
+ELEGIR PREMIUM
+</button>
+</div>
+
+<!-- EXPERIENCIA EXCLUSIVA -->
+<div class="package-card" id="pack-exclusivo">
+<h3>👑 EXPERIENCIA EXCLUSIVA</h3>
+<div class="package-price">Bs 149</div>
+<p>
+✔ Canción personalizada HiFi<br>
+✔ Dos versiones en idiomas diferentes<br>
+✔ Portada personalizada<br>
+✔ Letra completa<br>
+✔ Video personalizado<br>
+✔ Enlace privado
+</p>
+<button onclick="seleccionarPaquete('exclusivo')">
+ELEGIR EXCLUSIVA
+</button>
+</div>
+
+</div>
+</section>
+ 
+ <div id="zonaPago" style="display:none; margin:20px 0; padding:20px; border-radius:12px; background:#f5efff;">
+
+  <h3>🎵 ¿Te gustó tu demo?</h3>
+
+  <p id="precioCancion"></p>
+
+  <p>
+    Realiza el pago de tu paquete y envía tu comprobante por WhatsApp.
+    Después, pulsa el botón para avisarnos.
+  </p>
+
+  <button
+    id="botonAvisarPago"
+    onclick="avisarPago()"
+    style="padding:14px 20px; border:0; border-radius:10px; cursor:pointer;"
+  >
+    YA ENVIÉ MI COMPROBANTE
+  </button>
+
+  <p id="mensajePago"></p>
+
+</div>
+ 
 <button onclick="copiarLetra()">📋 COPIAR MI CANCIÓN</button>
 <button onclick="crearCancion()">🔄 CREAR OTRA VERSIÓN</button>
 </div>
@@ -326,29 +352,95 @@ ELEGIR EXCLUSIVA
 
 let paqueteSeleccionado = "";
 
-function seleccionarPaquete(paquete){
+ let cancionIdActual = "";
+let tokenAccesoActual = "";
 
- paqueteSeleccionado = paquete;
+async function seleccionarPaquete(paquete){
 
- document.querySelectorAll(".package-card").forEach(tarjeta=>{
-  tarjeta.classList.remove("selected");
- });
+  const nombres = {
+    esencial: "Esencial - Bs 49",
+    premium: "Premium - Bs 89",
+    exclusivo: "Experiencia Exclusiva - Bs 149"
+  };
 
- const tarjeta = document.getElementById("pack-" + paquete);
+  const precios = {
+    esencial: 49,
+    premium: 89,
+    exclusivo: 149
+  };
 
- if(tarjeta){
-  tarjeta.classList.add("selected");
- }
+  if (!nombres[paquete]) {
+    alert("Selecciona un paquete válido.");
+    return;
+  }
 
- const nombres = {
-  esencial: "Esencial - Bs 49",
-  premium: "Premium - Bs 89",
-  exclusivo: "Experiencia Exclusiva - Bs 149"
- };
+  if (!cancionIdActual || !tokenAccesoActual) {
+    alert("No encontramos los datos de tu canción. Recarga el enlace privado.");
+    return;
+  }
 
- alert("Has seleccionado: " + nombres[paquete]);
+  const tarjetas = document.querySelectorAll(".package-card");
+
+  tarjetas.forEach(tarjeta => {
+    tarjeta.style.pointerEvents = "none";
+  });
+
+  try {
+
+    const respuesta = await fetch(
+      "https://fork-musica-api.cris65026609.workers.dev/?seleccionar-paquete=1",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          id: cancionIdActual,
+          token: tokenAccesoActual,
+          paquete: paquete
+        })
+      }
+    );
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(datos.error || "No se pudo guardar el paquete.");
+    }
+
+    paqueteSeleccionado = paquete;
+
+    tarjetas.forEach(tarjeta => {
+      tarjeta.classList.remove("selected");
+    });
+
+    const tarjeta = document.getElementById("pack-" + paquete);
+
+    if (tarjeta) {
+      tarjeta.classList.add("selected");
+    }
+
+    document.getElementById("precioCancion").textContent =
+      "Tu paquete: " + nombres[paquete];
+
+    document.querySelector(".packages-section").style.display = "none";
+    document.getElementById("zonaPago").style.display = "block";
+
+    alert("¡Paquete guardado correctamente!");
+
+  } catch (error) {
+
+    alert(error.message);
+
+  } finally {
+
+    tarjetas.forEach(tarjeta => {
+      tarjeta.style.pointerEvents = "";
+    });
+
+  }
 }
-
+ 
 async function crearCancion(){
 
  const email=document.getElementById("email").value.trim();
@@ -361,9 +453,9 @@ async function crearCancion(){
  const genero=document.getElementById("genero").value;
  const voz=document.getElementById("voz").value;
  const estilo=document.getElementById("estilo").value;
-
  const idioma=document.getElementById("idioma")?.value || "Español";
-  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+
+ if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
   alert("Introduce un correo electrónico válido.");
   return;
  }
@@ -381,12 +473,30 @@ async function crearCancion(){
  }
 
  document.getElementById("resultado").style.display="block";
+ document.querySelector(".packages-section").style.display="none";
+ document.getElementById("zonaPago").style.display="none";
+
+ document.getElementById("mensajePago").textContent="";
+ document.getElementById("precioCancion").textContent="";
+
+ document.getElementById("botonAvisarPago").style.display="inline-block";
+ document.getElementById("botonAvisarPago").disabled=false;
+ document.getElementById("botonAvisarPago").textContent="YA ENVIÉ MI COMPROBANTE";
+
+ document.getElementById("zonaAudio").style.display="none";
+ document.getElementById("reproductor").removeAttribute("src");
+ document.getElementById("reproductor").load();
+
  document.getElementById("letra").textContent=
- "💜 FORK-MUSICA está componiendo tu canción con inteligencia artificial. Espera un momento...";
+  "💜 FORK-MUSICA está componiendo tu canción con inteligencia artificial. Espera un momento...";
 
  document.getElementById("resultado").scrollIntoView({
   behavior:"smooth"
  });
+
+ paqueteSeleccionado = "";
+ cancionIdActual = "";
+ tokenAccesoActual = "";
 
  try{
 
@@ -409,7 +519,7 @@ async function crearCancion(){
      voz,
      estilo,
      idioma,
-     paquete: paqueteSeleccionado
+     paquete:""
     })
    }
   );
@@ -419,6 +529,9 @@ async function crearCancion(){
   if(!respuesta.ok){
    throw new Error(datos.detalle || datos.error || "No se pudo crear la canción.");
   }
+
+  cancionIdActual = datos.id_cancion;
+  tokenAccesoActual = datos.token_acceso;
 
   if(!datos.letra){
    throw new Error("Gemini no devolvió una letra.");
@@ -430,18 +543,24 @@ async function crearCancion(){
    "🎶 Género: "+datos.genero+"\n\n"+
    datos.letra;
 
-  // CARGAR DEMO DIRECTAMENTE EN LA PAGINA
-if (datos.audio_url) {
+  // CARGAR DEMO Y MOSTRAR PAQUETES
+  if(datos.audio_url){
 
-  const reproductor = document.getElementById("reproductor");
-  const zonaAudio = document.getElementById("zonaAudio");
+   const reproductor=document.getElementById("reproductor");
+   const zonaAudio=document.getElementById("zonaAudio");
 
-  reproductor.src = datos.audio_url;
-  zonaAudio.style.display = "block";
-  reproductor.load();
-}
+   reproductor.src=datos.audio_url;
+   zonaAudio.style.display="block";
+   reproductor.load();
+
+   document.querySelector(".packages-section").style.display="block";
+   document.getElementById("zonaPago").style.display="none";
+  }
 
  }catch(error){
+
+  document.querySelector(".packages-section").style.display="none";
+  document.getElementById("zonaPago").style.display="none";
 
   document.getElementById("letra").textContent=
    "⚠️ No pudimos crear tu canción.\n\n"+
@@ -458,72 +577,181 @@ if (datos.audio_url) {
  }
 
 }
+
 function copiarLetra(){
  const texto=document.getElementById("letra").textContent;
  navigator.clipboard.writeText(texto)
  .then(()=>alert("¡Tu canción fue copiada!"));
 }
+ 
  async function cargarCancionPrivada(){
 
- const parametros = new URLSearchParams(window.location.search);
- const id = parametros.get("id");
- const token = parametros.get("token");
+  const parametros = new URLSearchParams(window.location.search);
+  const id = parametros.get("id");
+  const token = parametros.get("token");
 
- if(!id && !token) return;
+  if(!id && !token) return;
 
- const letra = document.getElementById("letra");
+  const letra = document.getElementById("letra");
 
- if(!id || !token){
-  letra.textContent = "Enlace privado incompleto.";
-  return;
- }
-
- document.getElementById("resultado").style.display = "block";
-  letra.textContent = "Cargando tu canción...";
-
- try{
-
-  const respuesta = await fetch(
-   "https://fork-musica-api.cris65026609.workers.dev/?id=" +
-   encodeURIComponent(id) +
-   "&token=" +
-   encodeURIComponent(token)
-  );
-
-  const datos = await respuesta.json();
-
-  if(!respuesta.ok){
-   throw new Error(datos.error || "No se pudo encontrar la canción.");
+  if(!id || !token){
+    letra.textContent = "Enlace privado incompleto.";
+    return;
   }
 
-  letra.textContent =
-   datos.cancion.titulo +
-   "\n\n" +
-   datos.cancion.letra;
-  // CARGAR REPRODUCTOR DE AUDIO
-if (datos.cancion.preview_key) {
+  document.getElementById("resultado").style.display = "block";
+  letra.textContent = "Cargando tu canción...";
 
-  const reproductor = document.getElementById("reproductor");
-  const zonaAudio = document.getElementById("zonaAudio");
+  try{
 
-  reproductor.src =
-    "https://fork-musica-api.cris65026609.workers.dev/?audio=1&id=" +
-    encodeURIComponent(id) +
-    "&token=" +
-    encodeURIComponent(token);
+    const respuesta = await fetch(
+      "https://fork-musica-api.cris65026609.workers.dev/?id=" +
+      encodeURIComponent(id) +
+      "&token=" +
+      encodeURIComponent(token)
+    );
 
-  zonaAudio.style.display = "block";
+    const datos = await respuesta.json();
+
+    if(!respuesta.ok){
+      throw new Error(datos.error || "No se pudo encontrar la canción.");
+    }
+
+    if(!datos.cancion){
+      throw new Error("No encontramos los datos de tu canción.");
+    }
+
+    cancionIdActual = id;
+    tokenAccesoActual = token;
+
+    letra.textContent =
+      datos.cancion.titulo +
+      "\n\n" +
+      datos.cancion.letra;
+
+    // CARGAR REPRODUCTOR DE AUDIO
+    if(datos.cancion.preview_key){
+
+      const reproductor = document.getElementById("reproductor");
+      const zonaAudio = document.getElementById("zonaAudio");
+
+      reproductor.src =
+        "https://fork-musica-api.cris65026609.workers.dev/?audio=1&id=" +
+        encodeURIComponent(id) +
+        "&token=" +
+        encodeURIComponent(token);
+
+      zonaAudio.style.display = "block";
+    }
+
+    // MOSTRAR PAQUETES Y OPCIONES DE PAGO
+    const zonaPaquetes = document.querySelector(".packages-section");
+    const zonaPago = document.getElementById("zonaPago");
+    const precioCancion = document.getElementById("precioCancion");
+    const mensajePago = document.getElementById("mensajePago");
+    const botonAvisarPago = document.getElementById("botonAvisarPago");
+
+    zonaPaquetes.style.display = "none";
+    zonaPago.style.display = "none";
+
+    botonAvisarPago.style.display = "inline-block";
+    botonAvisarPago.disabled = false;
+    botonAvisarPago.textContent = "YA ENVIÉ MI COMPROBANTE";
+
+    mensajePago.textContent = "";
+    precioCancion.textContent = "";
+
+    if(
+      datos.cancion.estado === "preview_lista" &&
+      Number(datos.cancion.pago_confirmado) === 0
+    ){
+
+      if(
+        !datos.cancion.paquete ||
+        datos.cancion.paquete === "pendiente"
+      ){
+
+        zonaPaquetes.style.display = "block";
+        zonaPago.style.display = "none";
+
+      }else{
+
+        zonaPaquetes.style.display = "none";
+        zonaPago.style.display = "block";
+
+        precioCancion.textContent =
+          "Tu paquete: " + datos.cancion.paquete +
+          " | Precio: Bs " + datos.cancion.precio_bs;
+      }
+
+    }else if(datos.cancion.estado === "pago_pendiente"){
+
+      zonaPaquetes.style.display = "none";
+      zonaPago.style.display = "block";
+
+      precioCancion.textContent = "Estamos revisando tu comprobante.";
+
+      botonAvisarPago.style.display = "none";
+
+      mensajePago.textContent =
+        "Te avisaremos cuando confirmemos tu pago.";
+    }
+
+  }catch(error){
+
+    letra.textContent =
+      "No pudimos recuperar tu canción.\n" + error.message;
+
+  }
+
 }
+ 
+async function avisarPago() {
+  const parametros = new URLSearchParams(window.location.search);
 
- }catch(error){
+  const id = cancionIdActual || parametros.get("id");
+  const token = tokenAccesoActual || parametros.get("token");
 
-  letra.textContent = "No pudimos recuperar tu canción.\n" + error.message;
+  const boton = document.getElementById("botonAvisarPago");
+  const mensaje = document.getElementById("mensajePago");
 
- }
+  if (!id || !token) {
+    mensaje.textContent = "No encontramos los datos de tu canción. Recarga el enlace privado.";
+    return;
+  }
 
+  boton.disabled = true;
+  boton.textContent = "ENVIANDO AVISO...";
+
+  try {
+    const respuesta = await fetch(
+      "https://fork-musica-api.cris65026609.workers.dev/?avisar-pago=1",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ id, token })
+      }
+    );
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(datos.error || "No se pudo registrar el aviso.");
+    }
+
+    mensaje.textContent = datos.mensaje;
+    boton.style.display = "none";
+
+  } catch (error) {
+    mensaje.textContent = error.message;
+    boton.disabled = false;
+    boton.textContent = "YA ENVIÉ MI COMPROBANTE";
+  }
 }
-
-cargarCancionPrivada();
+ 
+ cargarCancionPrivada();
 </script>
 </body>
 </html>
