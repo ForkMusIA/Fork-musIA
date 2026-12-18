@@ -811,6 +811,28 @@ body {
   }
 }
 
+.whatsapp-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.whatsapp-input span {
+  padding: 15px 12px;
+  background: #120f1d;
+  border: 1px solid #514164;
+  border-radius: 11px;
+  color: var(--dorado);
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.whatsapp-input input {
+  flex: 1;
+  min-width: 0;
+}
+
 </style>
 </head>
 
@@ -901,6 +923,24 @@ body {
         <p class="nota">
           Te enviaremos un enlace privado para volver a escuchar tu canción.
         </p>
+        <label for="whatsapp">Tu número de WhatsApp (opcional)</label>
+
+<div class="whatsapp-input">
+  <span>🇧🇴 +591</span>
+  <input
+    type="tel"
+    id="whatsapp"
+    placeholder="Ej. 71234567"
+    maxlength="8"
+    inputmode="numeric"
+    autocomplete="tel-national"
+  >
+</div>
+
+<p class="nota">
+  Utilizaremos tu número para comunicarnos contigo
+  sobre tu canción y tu pedido.
+</p>
 
         <label>¿A quién quieres dedicarla?</label>
         <select id="persona">
@@ -973,7 +1013,6 @@ body {
         <select id="voz">
           <option>Voz masculina</option>
           <option>Voz femenina</option>
-          <option>Dueto</option>
         </select>
 
         <label>Estilo de la canción</label>
@@ -1039,6 +1078,13 @@ body {
           </audio>
         </div>
 
+                <button
+          id="botonWhatsApp"
+          onclick="compartirWhatsApp()"
+          style="display:none; background:linear-gradient(110deg,#128c4a,#25d366);">
+          📲 ENVIARME MI MÚSICA POR WHATSAPP
+        </button>
+        
         <div id="letra"></div>
 
         <div class="result-actions">
@@ -1121,6 +1167,19 @@ body {
             Después, pulsa el botón para avisarnos.
           </p>
 
+    <div style="margin:15px 0;">
+  <label for="comprobantePago">
+    Adjunta tu comprobante de pago:
+  </label>
+
+  <input
+    type="file"
+    id="comprobantePago"
+    accept="image/jpeg,image/png,image/webp"
+  >
+  <small>Formatos JPG, PNG o WEBP. Máximo 5 MB.</small>
+</div>
+          
           <button id="botonAvisarPago"
                   onclick="avisarPago()"
                   style="padding:14px 20px; border:0; border-radius:10px; cursor:pointer;">
@@ -1242,6 +1301,10 @@ async function seleccionarPaquete(paquete){
 async function crearCancion(){
 
  const email=document.getElementById("email").value.trim();
+ const whatsappNumero = document.getElementById("whatsapp").value.trim();
+ const whatsapp = whatsappNumero
+  ? "+591" + whatsappNumero.replace(/\D/g, "")
+  : "";
  const persona=document.getElementById("persona").value;
  const nombre=document.getElementById("nombre").value.trim() || persona;
  const ocasion=document.getElementById("ocasion").value;
@@ -1257,6 +1320,11 @@ async function crearCancion(){
   alert("Introduce un correo electrónico válido.");
   return;
  }
+
+if(whatsappNumero && !/^\d{8}$/.test(whatsappNumero)){
+  alert("Si deseas proporcionar WhatsApp, introduce 8 dígitos.");
+  return;
+}
 
  if(!historia && !cualidad && !mensaje){
   alert("Cuéntanos al menos un detalle para crear tu canción.");
@@ -1307,6 +1375,7 @@ async function crearCancion(){
     },
     body:JSON.stringify({
      email,
+     whatsapp,
      persona,
      nombre,
      ocasion,
@@ -1330,6 +1399,7 @@ async function crearCancion(){
 
   cancionIdActual = datos.id_cancion;
   tokenAccesoActual = datos.token_acceso;
+  document.getElementById("botonWhatsApp").style.display = "block";
 
   if(!datos.letra){
    throw new Error("Gemini no devolvió una letra.");
@@ -1381,7 +1451,31 @@ function copiarLetra(){
  navigator.clipboard.writeText(texto)
  .then(()=>alert("¡Tu canción fue copiada!"));
 }
- 
+
+function compartirWhatsApp(){
+
+  if(!cancionIdActual || !tokenAccesoActual){
+    alert("No encontramos el enlace de tu canción.");
+    return;
+  }
+
+  const enlace =
+    window.location.origin +
+    window.location.pathname +
+    "?id=" + encodeURIComponent(cancionIdActual) +
+    "&token=" + encodeURIComponent(tokenAccesoActual);
+
+  const mensaje =
+    "🎵 ¡Tu canción personalizada de FORK-MUSICA está lista!\n\n" +
+    "Una canción creada especialmente para ti. 💜\n\n" +
+    "Escúchala aquí:\n" + enlace;
+
+  const whatsapp =
+    "https://wa.me/?text=" + encodeURIComponent(mensaje);
+
+  window.open(whatsapp, "_blank");
+}
+  
  async function cargarCancionPrivada(){
 
   const parametros = new URLSearchParams(window.location.search);
@@ -1423,6 +1517,7 @@ function copiarLetra(){
 
     cancionIdActual = id;
     tokenAccesoActual = token;
+    document.getElementById("botonWhatsApp").style.display = "block";
 
     letra.textContent =
       datos.cancion.titulo +
@@ -1514,24 +1609,52 @@ async function avisarPago() {
 
   const boton = document.getElementById("botonAvisarPago");
   const mensaje = document.getElementById("mensajePago");
+  const archivo = document.getElementById("comprobantePago");
 
   if (!id || !token) {
     mensaje.textContent = "No encontramos los datos de tu canción. Recarga el enlace privado.";
     return;
   }
 
+  if (!archivo.files.length) {
+    mensaje.textContent = "Por favor, adjunta tu comprobante de pago.";
+    return;
+  }
+
+  const comprobante = archivo.files[0];
+
+  const tiposPermitidos = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!tiposPermitidos.includes(comprobante.type)) {
+    mensaje.textContent = "Formato no permitido. Utiliza JPG, PNG o WEBP.";
+    return;
+  }
+
+  if (comprobante.size > 5 * 1024 * 1024) {
+    mensaje.textContent = "El comprobante no puede superar los 5 MB.";
+    return;
+  }
+
   boton.disabled = true;
-  boton.textContent = "ENVIANDO AVISO...";
+  boton.textContent = "SUBIENDO COMPROBANTE...";
 
   try {
+
+    const formulario = new FormData();
+
+    formulario.append("id", id);
+    formulario.append("token", token);
+    formulario.append("comprobante", comprobante);
+
     const respuesta = await fetch(
       "https://fork-musica-api.cris65026609.workers.dev/?avisar-pago=1",
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ id, token })
+        body: formulario
       }
     );
 
@@ -1543,11 +1666,14 @@ async function avisarPago() {
 
     mensaje.textContent = datos.mensaje;
     boton.style.display = "none";
+    archivo.disabled = true;
 
   } catch (error) {
+
     mensaje.textContent = error.message;
     boton.disabled = false;
     boton.textContent = "YA ENVIÉ MI COMPROBANTE";
+
   }
 }
  
