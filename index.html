@@ -5,130 +5,287 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FORK-MUSICA</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:25px 15px;
- background:#100d1c;color:white;
- font-family:Arial,sans-serif;
-}
-.container{max-width:750px;margin:auto}
-header{text-align:center;margin-bottom:35px}
-.logo{font-size:30px;font-weight:bold;color:#bd83ff}
-h1{font-size:35px;margin-bottom:10px}
-.sub{color:#c6bdd5;line-height:1.6}
-.card{
- background:#1c172b;padding:25px;
- border-radius:18px;margin-bottom:20px;
- border:1px solid #392d50;
-}
-label{display:block;margin:18px 0 8px;font-weight:bold}
-input,select,textarea{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #59466f;background:#110e1b;
- color:white;font-size:15px;
-}
-textarea{min-height:110px;resize:vertical}
-button{
- width:100%;padding:15px;margin-top:20px;
- border:0;border-radius:10px;
- background:linear-gradient(90deg,#8d43e8,#c05bff);
- color:white;font-size:17px;font-weight:bold;
- cursor:pointer;
-}
-button:hover{opacity:.9}
-#resultado{display:none;white-space:pre-wrap;line-height:1.8}
-#resultado h2{color:#ce9aff}
-.nota{color:#a99dbb;font-size:13px;text-align:center}
-.hero-image{
- width:100%;
- margin:0 auto 30px;
- overflow:hidden;
- border-radius:20px;
- border:1px solid #a77b43;
- box-shadow:0 8px 35px rgba(160,110,220,.18);
+* {
+  box-sizing: border-box;
 }
 
-.hero-image img{
- width:100%;
- height:auto;
- display:block;
- object-fit:cover;
+:root {
+  --fondo: #171126;
+  --fondo-secundario: #211735;
+  --tarjeta: #281d3b;
+  --lila: #c7a5ed;
+  --lila-claro: #eadcf8;
+  --violeta: #8c62b5;
+  --dorado: #d9b66f;
+  --dorado-claro: #f2dba5;
+  --texto: #fffafc;
+  --texto-suave: #d1c3dc;
+  --borde: rgba(217,182,111,.35);
 }
 
-@media(max-width:600px){
- .hero-image{
-  border-radius:12px;
-  margin-bottom:22px;
- }
-}
-/* PAQUETES PREMIUM */
-.packages-section{
- margin:35px 0;
- text-align:center;
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background:
+    radial-gradient(ellipse at top, #39254f 0%, transparent 55%),
+    linear-gradient(145deg, #171126, #211632 60%, #171126);
+  color: var(--texto);
+  font-family: Arial, sans-serif;
 }
 
-.packages-section h2{
- color:#e8c27a;
- font-size:27px;
- margin-bottom:10px;
+.container {
+  max-width: 850px;
+  margin: auto;
 }
 
-.packages-intro{
- color:#c6bdd5;
- margin-bottom:25px;
+header {
+  text-align: center;
+  margin-bottom: 35px;
 }
 
-.packages-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:15px;
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--dorado-claro);
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(217,182,111,.25);
 }
 
-.package-card{
- background:linear-gradient(160deg,#241b38,#171222);
- border:1px solid #59466f;
- border-radius:17px;
- padding:22px 15px;
- cursor:pointer;
- transition:.3s;
+h1 {
+  font-family: Georgia, serif;
+  font-size: 39px;
+  color: var(--dorado-claro);
+  margin-bottom: 10px;
 }
 
-.package-card:hover{
- border-color:#d5ad65;
- transform:translateY(-5px);
+h2 {
+  color: var(--dorado-claro);
+  font-family: Georgia, serif;
 }
 
-.package-card.selected{
- border:2px solid #d5ad65;
- box-shadow:0 0 20px rgba(213,173,101,.2);
+.sub {
+  color: var(--texto-suave);
+  line-height: 1.7;
 }
 
-.package-card h3{
- color:#e8c27a;
- font-size:20px;
+.card {
+  background: linear-gradient(145deg, #2d2041, #21172f);
+  padding: 28px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--borde);
+  box-shadow: 0 12px 35px rgba(0,0,0,.20);
 }
 
-.package-price{
- font-size:30px;
- font-weight:bold;
- margin:15px 0;
+label {
+  display: block;
+  margin: 20px 0 9px;
+  color: var(--lila-claro);
+  font-weight: bold;
 }
 
-.package-card p{
- color:#c6bdd5;
- font-size:14px;
- line-height:1.7;
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid #735b88;
+  background: #1a1425;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: .2s;
 }
 
-.package-card button{
- background:linear-gradient(90deg,#8d43e8,#c05bff);
- font-size:14px;
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--dorado);
+  box-shadow: 0 0 0 3px rgba(217,182,111,.12);
 }
 
-@media(max-width:650px){
- .packages-grid{
-  grid-template-columns:1fr;
- }
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 1px solid #f0d59a;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #b88c49, #e5c47e, #bd9454);
+  color: #281b30;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 5px 18px rgba(217,182,111,.15);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(217,182,111,.25);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+#resultado {
+  display: none;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+#resultado h2 {
+  color: var(--dorado-claro);
+}
+
+.nota {
+  color: var(--texto-suave);
+  font-size: 13px;
+  text-align: center;
+}
+
+.hero-image {
+  width: 100%;
+  margin: 0 auto 30px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--dorado);
+  box-shadow: 0 10px 35px rgba(217,182,111,.15);
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* EXPERIENCIAS MUSICALES */
+
+.packages-section {
+  margin: 40px 0;
+  text-align: center;
+}
+
+.packages-section h2 {
+  color: var(--dorado-claro);
+  font-size: 29px;
+}
+
+.packages-intro {
+  color: var(--texto-suave);
+  margin-bottom: 25px;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.package-card {
+  background: linear-gradient(160deg, #38264e, #21172f);
+  border: 1px solid #80649a;
+  border-radius: 18px;
+  padding: 22px 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.package-card:hover {
+  border-color: var(--dorado);
+  transform: translateY(-5px);
+}
+
+.package-card.selected {
+  border: 2px solid var(--dorado);
+  box-shadow: 0 0 25px rgba(217,182,111,.2);
+}
+
+.package-card h3 {
+  color: var(--dorado-claro);
+  font-size: 19px;
+}
+
+.package-price {
+  color: var(--dorado);
+  font-size: 30px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.package-card p {
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.package-card button {
+  font-size: 13px;
+}
+
+/* ZONA DE PAGO */
+
+#zonaPago {
+  background: linear-gradient(145deg, #38264e, #261a39) !important;
+  border: 1px solid var(--dorado) !important;
+  color: white;
+}
+
+#zonaPago h3 {
+  color: var(--dorado-claro);
+}
+
+#zonaPago p {
+  color: var(--texto-suave);
+}
+
+#mensajePago {
+  color: var(--dorado-claro) !important;
+}
+
+/* REPRODUCTOR */
+
+audio {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* CELULARES */
+
+@media(max-width: 650px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    border-radius: 14px;
+    margin-bottom: 22px;
+  }
 }
  
 </style>
