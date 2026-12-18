@@ -168,18 +168,20 @@ button:disabled {
 
 #resultado {
   display: none;
-  white-space: pre-wrap;
+  white-space: normal;
   line-height: 1.8;
+}
+
+#letra {
+  color: var(--crema);
+  line-height: 1.9;
+  white-space: pre-wrap;
 }
 
 #resultado h2 {
   color: var(--dorado);
 }
 
-#letra {
-  color: var(--crema);
-  line-height: 1.9;
-}
 
 .packages-section {
   margin: 45px 0;
@@ -305,6 +307,86 @@ audio {
     font-size: 25px;
   }
 }
+
+/* =================================
+   DISEÑO PREMIUM DE RESULTADOS
+================================= */
+
+.result-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.result-main,
+.result-sidebar {
+  min-width: 0;
+}
+
+.result-main {
+  padding: 25px;
+  border-radius: 20px;
+  background: var(--fondo-secundario);
+  border: 1px solid var(--borde);
+}
+
+.result-sidebar {
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--fondo-secundario);
+  border: 1px solid var(--borde);
+}
+
+.result-sidebar .packages-section {
+  margin: 0;
+  text-align: left;
+}
+
+.result-sidebar .packages-section h2 {
+  font-size: 1.5rem;
+}
+
+.result-sidebar .packages-grid {
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.result-sidebar .package-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.result-sidebar #zonaPago {
+  background: var(--tarjeta) !important;
+  border: 1px solid var(--borde);
+  color: var(--texto);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.result-actions button {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 850px) {
+  .result-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .result-main,
+  .result-sidebar {
+    padding: 18px;
+  }
+}
+
 </style>
 </head>
 
@@ -414,108 +496,127 @@ audio {
 </div>
 
 <div class="card" id="resultado" style="display:none;">
-<h2>🎤 Tu canción está lista</h2>
- <div id="zonaAudio" style="display:none; margin:20px 0;">
-  <p>🎧 Escucha tu canción:</p>
-  <audio
-    id="reproductor"
-    controls
-    preload="none"
-    style="width:100%;"
-  >
-    Tu navegador no admite la reproducción de audio.
-  </audio>
-</div>
 
- <div id="letra"></div>
+  <div class="result-layout">
 
- <!-- SELECCION DE PAQUETES -->
-<section class="packages-section">
+    <!-- COLUMNA IZQUIERDA: CANCIÓN -->
+    <div class="result-main">
 
-<h2>✨ Elige tu experiencia musical</h2>
+      <h2>🎤 Tu canción está lista</h2>
 
-<p class="packages-intro">
-Cada historia merece una experiencia especial.
-</p>
+      <div id="zonaAudio" style="display:none; margin:20px 0;">
+        <p>🎧 Escucha tu canción:</p>
 
-<div class="packages-grid">
+        <audio
+          id="reproductor"
+          controls
+          preload="none"
+          style="width:100%;"
+        >
+          Tu navegador no admite la reproducción de audio.
+        </audio>
+      </div>
 
-<!-- ESENCIAL -->
-<div class="package-card" id="pack-esencial">
-<h3>🎵 ESENCIAL</h3>
-<div class="package-price">Bs 49</div>
-<p>
-✔ Canción personalizada<br>
-✔ Calidad Turbo<br>
-✔ Enlace privado<br>
-✔ Descarga de tu canción
-</p>
-<button onclick="seleccionarPaquete('esencial')">
-ELEGIR ESENCIAL
-</button>
-</div>
+      <div id="letra"></div>
 
-<!-- PREMIUM -->
-<div class="package-card" id="pack-premium">
-<h3>💜 PREMIUM</h3>
-<div class="package-price">Bs 89</div>
-<p>
-✔ Canción personalizada<br>
-✔ Calidad HiFi<br>
-✔ Portada personalizada<br>
-✔ Letra completa<br>
-✔ Enlace privado
-</p>
-<button onclick="seleccionarPaquete('premium')">
-ELEGIR PREMIUM
-</button>
-</div>
+      <div class="result-actions">
+        <button onclick="copiarLetra()">📋 COPIAR MI CANCIÓN</button>
+        <button onclick="crearCancion()">🔄 CREAR OTRA VERSIÓN</button>
+      </div>
 
-<!-- EXPERIENCIA EXCLUSIVA -->
-<div class="package-card" id="pack-exclusivo">
-<h3>👑 EXPERIENCIA EXCLUSIVA</h3>
-<div class="package-price">Bs 149</div>
-<p>
-✔ Canción personalizada HiFi<br>
-✔ Dos versiones en idiomas diferentes<br>
-✔ Portada personalizada<br>
-✔ Letra completa<br>
-✔ Video personalizado<br>
-✔ Enlace privado
-</p>
-<button onclick="seleccionarPaquete('exclusivo')">
-ELEGIR EXCLUSIVA
-</button>
-</div>
+    </div>
 
-</div>
-</section>
- 
- <div id="zonaPago" style="display:none; margin:20px 0; padding:20px; border-radius:12px; background:#f5efff;">
+    <!-- COLUMNA DERECHA: PAQUETES Y PAGO -->
+    <div class="result-sidebar">
 
-  <h3>🎵 ¿Te gustó tu demo?</h3>
+      <section class="packages-section">
 
-  <p id="precioCancion"></p>
+        <h2>✨ Elige tu experiencia musical</h2>
 
-  <p>
-    Realiza el pago de tu paquete y envía tu comprobante por WhatsApp.
-    Después, pulsa el botón para avisarnos.
-  </p>
+        <p class="packages-intro">
+          Cada historia merece una experiencia especial.
+        </p>
 
-  <button
-    id="botonAvisarPago"
-    onclick="avisarPago()"
-    style="padding:14px 20px; border:0; border-radius:10px; cursor:pointer;"
-  >
-    YA ENVIÉ MI COMPROBANTE
-  </button>
+        <div class="packages-grid">
 
-  <p id="mensajePago"></p>
+          <!-- ESENCIAL -->
+          <div class="package-card" id="pack-esencial">
+            <h3>🎵 ESENCIAL</h3>
+            <div class="package-price">Bs 49</div>
+            <p>
+              ✔ Canción personalizada<br>
+              ✔ Calidad Turbo<br>
+              ✔ Enlace privado<br>
+              ✔ Descarga de tu canción
+            </p>
+            <button onclick="seleccionarPaquete('esencial')">
+              ELEGIR ESENCIAL
+            </button>
+          </div>
 
-</div>
- 
-<button onclick="copiarLetra()">📋 COPIAR MI CANCIÓN</button>
-<button onclick="crearCancion()">🔄 CREAR OTRA VERSIÓN</button>
+          <!-- PREMIUM -->
+          <div class="package-card" id="pack-premium">
+            <h3>💜 PREMIUM</h3>
+            <div class="package-price">Bs 89</div>
+            <p>
+              ✔ Canción personalizada<br>
+              ✔ Calidad HiFi<br>
+              ✔ Portada personalizada<br>
+              ✔ Letra completa<br>
+              ✔ Enlace privado
+            </p>
+            <button onclick="seleccionarPaquete('premium')">
+              ELEGIR PREMIUM
+            </button>
+          </div>
+
+          <!-- EXPERIENCIA EXCLUSIVA -->
+          <div class="package-card" id="pack-exclusivo">
+            <h3>👑 EXPERIENCIA EXCLUSIVA</h3>
+            <div class="package-price">Bs 149</div>
+            <p>
+              ✔ Canción personalizada HiFi<br>
+              ✔ Dos versiones en idiomas diferentes<br>
+              ✔ Portada personalizada<br>
+              ✔ Letra completa<br>
+              ✔ Video personalizado<br>
+              ✔ Enlace privado
+            </p>
+            <button onclick="seleccionarPaquete('exclusivo')">
+              ELEGIR EXCLUSIVA
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <div id="zonaPago" style="display:none; margin:20px 0; padding:20px; border-radius:12px; background:#f5efff;">
+
+        <h3>🎵 ¿Te gustó tu demo?</h3>
+
+        <p id="precioCancion"></p>
+
+        <p>
+          Realiza el pago de tu paquete y envía tu comprobante por WhatsApp.
+          Después, pulsa el botón para avisarnos.
+        </p>
+
+        <button
+          id="botonAvisarPago"
+          onclick="avisarPago()"
+          style="padding:14px 20px; border:0; border-radius:10px; cursor:pointer;"
+        >
+          YA ENVIÉ MI COMPROBANTE
+        </button>
+
+        <p id="mensajePago"></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
 
 <p class="nota">FORK-MUSICA · Cada historia merece su propia canción.</p>
