@@ -1099,61 +1099,65 @@ body {
 
         <section class="packages-section">
 
-          <h2>✨ Elige tu experiencia musical</h2>
+  <h2>✨ Elige tu experiencia musical</h2>
 
-          <p class="packages-intro">
-            Cada historia merece una experiencia especial.
-          </p>
+  <p class="packages-intro">
+    Cada historia merece una experiencia especial.
+  </p>
 
-          <div class="packages-grid">
+  <div class="packages-grid">
 
-            <div class="package-card" id="pack-esencial">
-              <h3>🎵 ESENCIAL</h3>
-              <div class="package-price">Bs 49</div>
-              <p>
-                ✔ Canción personalizada<br>
-                ✔ Calidad Turbo<br>
-                ✔ Enlace privado<br>
-                ✔ Descarga de tu canción
-              </p>
-              <button onclick="seleccionarPaquete('esencial')">
-                ELEGIR ESENCIAL
-              </button>
-            </div>
+    <div class="package-card" id="pack-esencial">
+      <h3>🎵 ESENCIAL</h3>
+      <div class="package-price">Bs 49</div>
+      <p>
+        ✔ Canción personalizada en MP3<br>
+        ✔ Género musical a elección<br>
+        ✔ Voz masculina o femenina<br>
+        ✔ Estilo musical e idioma a elección<br>
+        ✔ Entrega inmediata
+      </p>
+      <button onclick="seleccionarPaquete('esencial')">
+        ELEGIR ESENCIAL
+      </button>
+    </div>
 
-            <div class="package-card" id="pack-premium">
-              <h3>💜 PREMIUM</h3>
-              <div class="package-price">Bs 89</div>
-              <p>
-                ✔ Canción personalizada<br>
-                ✔ Calidad HiFi<br>
-                ✔ Portada personalizada<br>
-                ✔ Letra completa<br>
-                ✔ Enlace privado
-              </p>
-              <button onclick="seleccionarPaquete('premium')">
-                ELEGIR PREMIUM
-              </button>
-            </div>
+    <div class="package-card" id="pack-premium">
+      <h3>💜 PREMIUM</h3>
+      <div class="package-price">Bs 89</div>
+      <p>
+        ✔ Canción personalizada en MP3<br>
+        ✔ Portada personalizada<br>
+        ✔ Video MP4 con 1 fotografía<br>
+        ✔ Dedicatoria con nombre en el video<br>
+        ✔ 1 corrección incluida<br>
+        ✔ Entrega de 2 a 4 horas
+      </p>
+      <button onclick="seleccionarPaquete('premium')">
+        ELEGIR PREMIUM
+      </button>
+    </div>
 
-            <div class="package-card" id="pack-exclusivo">
-              <h3>👑 EXPERIENCIA EXCLUSIVA</h3>
-              <div class="package-price">Bs 149</div>
-              <p>
-                ✔ Canción personalizada HiFi<br>
-                ✔ Dos versiones en idiomas diferentes<br>
-                ✔ Portada personalizada<br>
-                ✔ Letra completa<br>
-                ✔ Video personalizado<br>
-                ✔ Enlace privado
-              </p>
-              <button onclick="seleccionarPaquete('exclusivo')">
-                ELEGIR EXCLUSIVA
-              </button>
-            </div>
+    <div class="package-card" id="pack-exclusivo">
+      <h3>👑 EXPERIENCIA EXCLUSIVA</h3>
+      <div class="package-price">Bs 129</div>
+      <p>
+        ✔ Canción personalizada en MP3<br>
+        ✔ Portada personalizada<br>
+        ✔ Video MP4 con hasta 10 fotografías<br>
+        ✔ Letra integrada en el video<br>
+        ✔ Dedicatoria con nombre en el video<br>
+        ✔ 2 correcciones incluidas<br>
+        ✔ Atención personalizada<br>
+        ✔ Entrega máxima de 6 horas
+      </p>
+      <button onclick="seleccionarPaquete('exclusivo')">
+        ELEGIR EXCLUSIVA
+      </button>
+    </div>
 
-          </div>
-        </section>
+  </div>
+</section>
 
         <div id="zonaPago"
              style="display:none; margin:20px 0; padding:20px; border-radius:12px; background:#f5efff;">
@@ -1163,9 +1167,20 @@ body {
           <p id="precioCancion"></p>
 
           <p>
-            Realiza el pago de tu paquete y envía tu comprobante por WhatsApp.
-            Después, pulsa el botón para avisarnos.
-          </p>
+  Escanea nuestro QR bancario para realizar tu pago en bolivianos.
+  Después, adjunta tu comprobante para verificarlo.
+</p>
+
+<div style="text-align:center; margin:20px auto;">
+  <img
+    src="FORK_MUSICA_QR_mejor_calidad.png"
+    alt="QR bancario de FORK-MUSICA"
+    style="width:100%; max-width:300px; height:auto; display:block; margin:auto; border-radius:12px; background:white; padding:10px;"
+  >
+  <p style="font-weight:bold; font-size:18px;">
+    Paga el monto exacto de tu paquete.
+  </p>
+</div>
 
     <div style="margin:15px 0;">
   <label for="comprobantePago">
@@ -1217,13 +1232,13 @@ async function seleccionarPaquete(paquete){
   const nombres = {
     esencial: "Esencial - Bs 49",
     premium: "Premium - Bs 89",
-    exclusivo: "Experiencia Exclusiva - Bs 149"
+    exclusivo: "Experiencia Exclusiva - Bs 129"
   };
 
   const precios = {
     esencial: 49,
     premium: 89,
-    exclusivo: 149
+    exclusivo: 129
   };
 
   if (!nombres[paquete]) {
