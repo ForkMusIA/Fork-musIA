@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100d1c">
+
+<title>Tu canción | FORK-MUSICA</title>
+
+<style>
+:root {
+    --fondo: #100d1c;
+    --tarjeta: #211a30;
+    --lila: #bd91f5;
+    --violeta: #8651c7;
+    --dorado: #d9b574;
+    --crema: #f5eadb;
+    --texto: #fffaf5;
+    --suave: #c8bbd5;
+    --borde: rgba(217,181,116,.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #302044 0%, transparent 45%),
+        var(--fondo);
+    color: var(--texto);
+    font-family: Georgia, 'Times New Roman', serif;
+    padding: 25px 16px 40px;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+.encabezado {
+    text-align: center;
+    padding: 20px 0 30px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--dorado);
+}
+
+.logo span {
+    color: var(--lila);
+}
+
+.sublogo {
+    margin-top: 9px;
+    color: var(--suave);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.tarjeta {
+    background: linear-gradient(145deg, #281e38, #191326);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.35);
+    text-align: center;
+}
+
+.etiqueta {
+    display: inline-block;
+    border: 1px solid var(--borde);
+    color: var(--dorado);
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+.portada {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 25px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    background: linear-gradient(135deg, #39244f, #171122);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portada-fallback {
+    font-size: 75px;
+    color: var(--dorado);
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 36px);
+    color: var(--crema);
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.descripcion {
+    color: var(--suave);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.separador {
+    height: 1px;
+    background: var(--borde);
+    margin: 25px 0;
+}
+
+.reproductor {
+    width: 100%;
+    margin: 10px 0 22px;
+}
+
+audio {
+    width: 100%;
+    height: 48px;
+}
+
+.boton {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+    text-decoration: none;
+}
+
+.boton-descarga {
+    background: linear-gradient(135deg, var(--dorado), #f0d29a);
+    color: #21172b;
+}
+
+.boton-descarga:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(217,181,116,.2);
+}
+
+.boton:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.estado {
+    background: rgba(189,145,245,.08);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    padding: 22px;
+    color: var(--suave);
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.estado strong {
+    color: var(--dorado);
+    display: block;
+    margin-bottom: 7px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.volver {
+    display: inline-block;
+    color: var(--lila);
+    text-decoration: none;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.volver:hover {
+    color: var(--dorado);
+}
+
+.pie {
+    text-align: center;
+    color: #9588a5;
+    font-size: 12px;
+    margin-top: 28px;
+    line-height: 1.8;
+}
+
+@media(max-width: 480px) {
+    body {
+        padding: 12px 12px 30px;
+    }
+
+    .tarjeta {
+        padding: 22px 17px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <header class="encabezado">
+        <div class="logo">🎵 FORK-<span>MUSICA</span></div>
+        <div class="sublogo">TU VIDA TIENE UNA CANCIÓN</div>
+    </header>
+
+    <main class="tarjeta">
+
+        <div class="etiqueta">✦ ENTREGA MUSICAL ✦</div>
+
+        <section id="cargando">
+            <div class="portada">
+                <div class="portada-fallback">♫</div>
+            </div>
+            <h1>Preparando tu canción...</h1>
+            <p class="descripcion">
+                Estamos verificando tu acceso. Un momento, por favor.
+            </p>
+        </section>
+
+        <section id="entrega" class="oculto">
+
+            <div class="portada">
+                <img
+                    src="./portada-fork-musica.png"
+                    alt="FORK-MUSICA"
+                    onerror="this.style.display='none';"
+                >
+            </div>
+
+            <h1 id="tituloCancion">Tu canción</h1>
+
+            <p class="descripcion">
+                Tu canción ya está lista. Gracias por confiar en
+                <strong>FORK-MUSICA</strong>.
+                <br>
+                Esta creación musical es especial para ti.
+            </p>
+
+            <div class="separador"></div>
+
+            <div class="reproductor">
+                <audio id="audioCancion" controls preload="metadata">
+                    Tu navegador no permite reproducir audio.
+                </audio>
+            </div>
+
+            <button
+                type="button"
+                class="boton boton-descarga"
+                id="botonDescarga"
+                onclick="descargarCancion()"
+            >
+                ↓ DESCARGAR MI CANCIÓN MP3
+            </button>
+
+            <p id="mensajeDescarga" class="descripcion oculto" style="margin-top:15px;">
+                Preparando tu descarga...
+            </p>
+
+        </section>
+
+        <section id="estado" class="estado oculto">
+            <strong id="estadoTitulo">Información</strong>
+            <span id="estadoMensaje"></span>
+        </section>
+
+        <a href="./" class="volver">← Volver a FORK-MUSICA</a>
+
+    </main>
+
+    <footer class="pie">
+        FORK-MUSICA © 2026
+        <br>
+        Una canción, una historia, un recuerdo para siempre.
+    </footer>
+
+</div>
+
+<script>
+const API = "https://fork-musica-api.cris65026609.workers.dev/";
+
+const parametros = new URLSearchParams(window.location.search);
+const id = parametros.get("id");
+const token = parametros.get("token");
+
+let audioURL = "";
+let tituloArchivo = "Mi cancion";
+
+function mostrarEstado(titulo, mensaje) {
+    document.getElementById("cargando").classList.add("oculto");
+    document.getElementById("entrega").classList.add("oculto");
+
+    document.getElementById("estadoTitulo").textContent = titulo;
+    document.getElementById("estadoMensaje").textContent = mensaje;
+
+    document.getElementById("estado").classList.remove("oculto");
+}
+
+async function cargarCancion() {
+
+    if (!id || !token) {
+        mostrarEstado(
+            "Enlace incompleto",
+            "El enlace de entrega no contiene todos los datos necesarios. Por favor, verifica el enlace que recibiste."
+        );
+        return;
+    }
+
+    try {
+
+        const respuesta = await fetch(
+            API + "?id=" + encodeURIComponent(id) +
+            "&token=" + encodeURIComponent(token),
+            { cache: "no-store" }
+        );
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo verificar el pedido.");
+        }
+
+        const datos = await respuesta.json();
+
+        if (!datos.cancion) {
+            throw new Error("No encontramos la información de esta canción.");
+        }
+
+        const cancion = datos.cancion;
+
+        if (
+            Number(cancion.pago_confirmado) !== 1 ||
+            cancion.estado !== "pago_confirmado"
+        ) {
+            mostrarEstado(
+                "Pago en revisión",
+                "Tu pago todavía está en revisión. En cuanto sea confirmado, podrás acceder a tu canción completa."
+            );
+            return;
+        }
+
+        audioURL =
+            API +
+            "?audio=1&id=" + encodeURIComponent(id) +
+            "&token=" + encodeURIComponent(token) +
+            "&completa=1";
+
+        const titulo = cancion.titulo || "Tu canción especial";
+
+        document.getElementById("tituloCancion").textContent = titulo;
+
+        tituloArchivo = titulo
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-zA-Z0-9 _-]/g, "")
+            .trim()
+            .replace(/\s+/g, " ");
+
+        if (!tituloArchivo) {
+            tituloArchivo = "Mi cancion";
+        }
+
+        document.getElementById("audioCancion").src = audioURL;
+
+        document.getElementById("cargando").classList.add("oculto");
+        document.getElementById("estado").classList.add("oculto");
+        document.getElementById("entrega").classList.remove("oculto");
+
+    } catch (error) {
+
+        mostrarEstado(
+            "No pudimos cargar tu canción",
+            error.message || "Ocurrió un problema al verificar tu acceso. Intenta nuevamente."
+        );
+
+    }
+}
+
+async function descargarCancion() {
+
+    if (!audioURL) return;
+
+    const boton = document.getElementById("botonDescarga");
+    const mensaje = document.getElementById("mensajeDescarga");
+
+    boton.disabled = true;
+    boton.textContent = "PREPARANDO DESCARGA...";
+    mensaje.textContent = "Estamos preparando tu archivo MP3. No cierres esta página.";
+    mensaje.classList.remove("oculto");
+
+    try {
+
+        const respuesta = await fetch(audioURL, {
+            cache: "no-store"
+        });
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo descargar el archivo.");
+        }
+
+        const blob = await respuesta.blob();
+
+        if (!blob.size) {
+            throw new Error("El archivo recibido está vacío.");
+        }
+
+        const objetoURL = URL.createObjectURL(blob);
+
+        const enlace = document.createElement("a");
+        enlace.href = objetoURL;
+        enlace.download = "FORK-MUSICA - " + tituloArchivo + ".mp3";
+
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(objetoURL);
+        }, 10000);
+
+        mensaje.textContent = "¡Tu canción se descargó correctamente!";
+
+    } catch (error) {
+
+        mensaje.textContent =
+            "No pudimos completar la descarga. Comprueba tu conexión e inténtalo nuevamente.";
+
+    } finally {
+
+        boton.disabled = false;
+        boton.textContent = "↓ DESCARGAR MI CANCIÓN MP3";
+
+    }
+}
+
+cargarCancion();
+</script>
+
+</body>
+</html>
